@@ -15,6 +15,8 @@ class User(UserMixin, db.Model):
 
     posts=db.relationship("Post", back_populates="author")
 
+    comments=db.relationship("Comment", back_populates="user")
+
     def __repr__(self):
         return f"<User {self.username}>"
 

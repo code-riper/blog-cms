@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Author Requests{% endblock %}
+{% block content %}
+<section class="container">
+    <h2 class="fw-bold text-center">Pending Author Requests</h2>
+    <p class="text-muted text-center">Review users requesting author access.</p>
+
+    <div class="row justify-content-center my-5">
+        <div class="col-12 col-md-9 col-lg-7">
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Request ID	</th>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Requested Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for request in user_requests %}
+                                <tr>
+                                    <td>{{ request.request_id }}</td>
+                                    <td>{{ request.user.username }}</td>
+                                    <td>{{ request.user.email }}</td>
+                                    <td>{{ request.created_at.strftime('%d %b %Y') }}</td>
+                                    <td>{{ request.status }}</td>
+
+                                    <td>
+                                        <div class="d-flex flex-wrap gap-2">
+                                        <form method="POST" action="{{ url_for('main.approve_author_request', request_id=request.request_id) }}">
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                            <button type="submit" class="btn btn-outline-success">Approve</button>
+                                        </form>
+                                        
+                                        <form method="POST" action="{{ url_for('main.reject_author_request', request_id=request.request_id) }}">
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                            <button type="submit" class="btn btn-outline-danger">Reject</button>
+                                        </form> 
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-muted text-center py-4">No pending author requests found.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,24 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-</head>
-<body>
-    <h2>Login</h2>
-    {% with messages = get_flashed_messages() %}
-     {% if messages %}
-        {% for message in messages %}
-            {{ message }}
-        {% endfor %}
-     {% endif %}
-    {% endwith %}
+{% extends "base.html" %}
 
-    <form method="POST">
-        <input type="email" name="email" placeholder="Email"  required/>
-        <input type="password" name="password" placeholder="Password" required/>
-        <button type="submit">Login</button>
-    </form>
-</body>
-</html>
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="container">
+
+    <div class="row justify-content-center align-items-center my-5">
+        <div class="col-12 col-md-7 col-lg-5">
+
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Welcome Back</h2>
+                <p class="text-muted">Login to continue to your account.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category if category in ['success', 'danger', 'warning', 'info'] else 'info' }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4 p-md-5">
+
+                    <form method="POST" action="{{ url_for('main.login') }}">
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold">Email Address</label>
+                            <input type="email" name="email" id="email" class="form-control" placeholder="Enter your email" autocomplete="email" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold">Password</label>
+                            <input type="password" name="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+                        </div>
+
+                        <div class="d-flex justify-content-center">
+                            <button type="submit" class="btn btn-lg sign-btn">
+                                Login
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <hr class="my-4">
+
+                    <p class="text-center text-muted mb-0">
+                        Don't have an account?
+                        <a href="{{ url_for('main.register') }}" class="fw-semibold">
+                            Register here
+                        </a>
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+{% endblock %}
