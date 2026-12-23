@@ -1,8 +1,10 @@
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class Config:
-    SECRET_KEY = "B6LP72u/BhNRseVg7Bexr3yG1OQCzk6Wb5uJZkU0kJM="
-    SQLALCHEMY_DATABASE_URI = ("mysql+pymysql://root:inhlmldy3(P)@localhost/blog_cms")
+    SECRET_KEY = os.environ.get("SECRET_KEY")
+    SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {"hide_parameters" : True}
-
