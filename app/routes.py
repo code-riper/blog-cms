@@ -372,3 +372,7 @@ def reject_author_request(request_id):
     else:
         flash("This request has already been processed.")
         return redirect(url_for('main.author_requests'))        
+
+@main.route('/health')
+def health():
+    return {'status': 'ok'}, 200        

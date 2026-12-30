@@ -14,15 +14,24 @@ down_revision = '352aa0855dd1'
 branch_labels = None
 depends_on = None
 
+
 def upgrade():
 
-    # Add category_id to posts
+    # 1. Create categories table first
+    op.create_table(
+        'categories',
+        sa.Column('category_id', sa.Integer(), primary_key=True),
+        sa.Column('name', sa.String(100), nullable=False, unique=True),
+        sa.Column('slug', sa.String(100), nullable=False, unique=True)
+    )
+
+    # 2. Add category_id to posts
     op.add_column(
         'posts',
         sa.Column('category_id', sa.Integer(), nullable=True)
     )
 
-    # Create foreign key
+    # 3. Create foreign key
     op.create_foreign_key(
         'fk_posts_category_id_categories',
         'posts',
@@ -30,6 +39,7 @@ def upgrade():
         ['category_id'],
         ['category_id']
     )
+
 
 def downgrade():
 
